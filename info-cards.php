@@ -1,20 +1,21 @@
 <?php
 /**
- * Plugin Name:       Product Compare
- * Description:       Product Compare block plugin for wordpress website.
- * Requires at least: 6.1
- * Requires PHP:      7.0
- * Version:           1.0.1
- * Author:            The WordPress Contributors
+ * Plugin Name:       Info Cards
+ * Description:       Info Cards block plugin for wordpress website.
+ * Requires at least: 5.8
+ * Requires PHP:      7.1
+ * Version:           1.0.2
+ * Author:            bPlugins
+ * Author URI:  http://bplugins.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       product-compare
+ * Text Domain:       info-cards
  */
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'ICB_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.1' );
+define( 'ICB_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.2' );
 define( 'ICB_DIR', plugin_dir_url( __FILE__ ) );
 
 function icbCardsEnqueueBlockAssets(){
