@@ -1,11 +1,10 @@
 === Info Cards - Gutenberg block for creating Beautiful Cards===
 Contributors: bplugins, abuhayat, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, cards, gutenberg, info, section  
-Buy me a coffee: https://www.buymeacoffee.com/abuhayat
-Requires at least: 5.9+
-Tested up to: 6.7
-Stable tag: 1.0.4
+Tags: block, cards, gutenberg, info, section
+Requires at least: 6.5+
+Tested up to: 6.7.2
+Stable tag: 1.0.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -134,6 +133,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.5 - 15 Nov 2024 =
+* Fixed background issue in default theme
+
 = 1.0.4 - 13 Nov 2024 =
 * New feature added.
 
@@ -152,6 +154,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.5 - 15 Nov 2024 =
+* Fixed background issue in default theme
 
 = 1.0.4 - 13 Nov 2024 =
 * New feature added.
