@@ -1,23 +1,22 @@
 === Info Cards – Add Text and Media in Card Layouts===
-Contributors: bplugins, abuhayat, shihabshamim, freemius
+Contributors: bplugins, abuhayat,shihabshamim,freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, cards, gutenberg, info, section  
 Buy me a coffee: https://www.buymeacoffee.com/abuhayat
 Requires at least: 6.5+
-Tested up to: 6.9
-Stable tag: 2.0.7
+Tested up to: 6.8.1
+Stable tag: 2.0.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Simple and easy way to create and display information cards anywhere. 
 
-
 == Description ==
 
-**[Info Cards](https://bplugins.com/products/info-cards)** | **[Demos](https://bplugins.com/products/info-cards/#demos)** | **[Pricing](https://bplugins.com/products/info-cards/pricing/)**
+👉 [Plugin Demo](https://bblockswp.com/demo/info-cards) | [Documentation](https://bplugins.com/docs/)  👈
 
-The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content . With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message.
+The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content. With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message.
 
 The plugin is a Gutenberg block, which means you can easily add it to your content using the Gutenberg editor. Once you've added the Info Card block, you can customize it with a variety of content types, including images, text, and links. You can also choose from a range of pre-designed templates or create your own custom layout to fit your unique branding.
 
@@ -30,27 +29,26 @@ In conclusion, the Info Cards Block Plugin is an excellent choice for anyone loo
 
 = Free Features =
 
--  Fully customizable.
--  Set custom color.
--  Build-in templates.
--  Set Columns, column gap and row gap .
--  Use an image in the card.
--  Support links.
--  Typography .
--  Responsive layout.
--  Easy to use.
+-  Fully customizable
+-  Set custom color
+-  Build-in templates
+-  Set Columns, column gap and row gap 
+-  Use an image in the card
+-  Support links
+-  Typography 
+-  Responsive layout
+-  Easy to use
 
 = Pro Features =
--  Universal Shortcodes: Compatible with all page builders.
--  All Free features.
--  12+ ready-made themes.
-- Advanced templates & layouts.
-- More typography controls (font family, weight, spacing).
-- Hover & animation effects.
-- Gradient & advanced color options.
-- Border, padding, margin full control.
-- Card shadows & depth effects.
-- Priority updates & support.
+-  All Free features
+-  12+ ready-made themes
+- Advanced templates & layouts
+- More typography controls (font family, weight, spacing)
+- Hover & animation effects
+- Gradient & advanced color options
+- Border, padding, margin full control
+- Card shadows & depth effects
+- Priority updates & support
 
 
 
@@ -71,7 +69,7 @@ In conclusion, the Info Cards Block Plugin is an excellent choice for anyone loo
 
 = ⭐ Check out the Parent Plugin of this plugin- =
 
-🔥 **[bBlocks](https://bblockswp.com/)** – Best gutenberg blocks collections for WordPress.
+🔥 **[b Blocks](https://bblockswp.com/)** – Best gutenberg blocks collections for WordPress.
 
 
 = ⭐ Check out our other WordPress Plugins- =
@@ -138,19 +136,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Screenshots ==
-1. Default
-2. Theme 1
-3. Theme 2
-4. Theme 3
-5. Theme 4
-6. Theme 5
-7. Theme 6
-8. Theme 7
-9. Theme 8
-10. Theme 9
-11. Theme 10
-12. Theme 11
-13. Theme 12
+1. Theme 1
+2. Theme 2
+3. Theme 3
+4. Theme 4
+5. Theme 5
+6. Theme 6
+7. Theme 7
+8. Theme 8
+9. Theme 9
+10. Theme 10
+11. Theme 11
+12. Theme 12
 
 
 == Changelog ==
