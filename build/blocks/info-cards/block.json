@@ -4,7 +4,7 @@
   "name": "icb/cards",
   "version": "0.1.0",
   "title": "Info Cards",
-  "category": "widgets",
+  "category": "info-cards",
   "icon": "smiley",
   "description": "info-card block plugin",
   "textdomain": "info-cards",
@@ -328,8 +328,7 @@
     }
   },
   "editorScript": [
-    "file:./index.js",
-    "wp-api"
+    "file:./index.js"
   ],
   "editorStyle": [
     "file:./index.css"

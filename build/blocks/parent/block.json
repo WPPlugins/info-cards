@@ -1,0 +1,34 @@
+{
+  "apiVersion": 3,
+  "name": "icb/info-cards-selector",
+  "version": "1.2.0",
+  "title": "Info Cards Selector",
+  "category": "embed",
+  "description": "Choose and display your favorite info cards",
+  "keywords": [
+    "info cards",
+    "card slider",
+    "animated cards",
+    "content display",
+    "design selector"
+  ],
+  "textdomain": "info-cards",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false,
+    "inserter": false
+  },
+  "editorScript": [
+    "file:./index.js"
+  ],
+  "editorStyle": "file:./index.css"
+}
