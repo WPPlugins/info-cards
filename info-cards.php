@@ -5,7 +5,7 @@
  * Description:       Create beautiful cards with text and image.
  * Requires at least: 5.8
  * Requires PHP:      7.1
- * Version:           2.0.8
+ * Version:           3.0.0
  * Author:            bPlugins
  * Author URI:        http://bplugins.com
  * Plugin URI:        https://wordpress.org/plugins/info-cards/
@@ -30,7 +30,7 @@ if ( function_exists( 'ic_fs' ) ) {
     } );
 } else {
     define( 'INFO_CARDS_PRO', file_exists( dirname( __FILE__ ) . '/freemius/start.php' ) );
-    define( 'ICB_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.0.8' ) );
+    define( 'ICB_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '3.0.0' ) );
     define( 'ICB_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'ICB_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'ICB_DIR', ICB_DIR_URL );
@@ -84,6 +84,34 @@ if ( function_exists( 'ic_fs' ) ) {
     new ICB\Init();
     new ICB\Admin();
     new ICB\RestApi();
+    // -----------------------------------------------------------------------
+    // Register Gutenberg Block Category
+    // -----------------------------------------------------------------------
+    add_filter(
+        'block_categories_all',
+        'icb_register_block_category',
+        10,
+        2
+    );
+    function icb_register_block_category(  $categories, $context  ) {
+        if ( !is_array( $categories ) ) {
+            $categories = [];
+        }
+        // Prevent duplicate category
+        foreach ( $categories as $category ) {
+            if ( isset( $category['slug'] ) && 'info-cards' === $category['slug'] ) {
+                return $categories;
+            }
+        }
+        // Add category at top
+        array_unshift( $categories, [
+            'slug'  => 'info-cards',
+            'title' => __( 'Info Cards', 'info-cards' ),
+            'icon'  => null,
+        ] );
+        return $categories;
+    }
+
     add_action( 'enqueue_block_assets', function () {
         // wp_enqueue_script(
         //     'unicorn-studio',

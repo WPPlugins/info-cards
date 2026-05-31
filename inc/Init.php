@@ -19,24 +19,6 @@ class Init {
 
     function __construct() {
         add_action( 'init', [ $this, 'onInit' ] );
-        add_filter( 'block_categories_all', [ $this, 'register_block_category' ], 10, 2 );
-    }
-
-    /**
-     * Register a custom "Info Cards" block category.
-     */
-    function register_block_category( $categories, $context ) {
-        if ( ! is_array( $categories ) ) {
-            $categories = [];
-        }
-        // Prepend so it appears near the top of the inserter.
-        array_unshift( $categories, [
-            'slug'  => 'info-cards',
-            'title' => __( 'Info Cards', 'info-cards' ),
-            'icon'  => null,
-        ] );
-
-        return $categories;
     }
 
     function onInit() {
