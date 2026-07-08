@@ -2,42 +2,31 @@
 
 namespace ICB;
 
-if ( ! defined( 'ABSPATH' ) ) { exit; }
-
-class RestApi {
-
+class RestAPI {
     function __construct() {
         add_action( 'wp_ajax_icbPremiumChecker',        [ $this, 'icbPremiumChecker' ] );
         add_action( 'wp_ajax_nopriv_icbPremiumChecker', [ $this, 'icbPremiumChecker' ] );
 
-        // ❌ REMOVE admin_init (IMPORTANT FIX)
         add_action( 'rest_api_init', [ $this, 'registerSettings' ] );
         add_action( 'rest_api_init', [ $this, 'registerRoutes' ] );
 
         add_action( 'wp_ajax_icbGetBlocks',     [ $this, 'icbGetBlocks_callback' ] );
+        add_action( 'wp_ajax_icbSaveUninstallOption', [ $this, 'icbSaveUninstallOption_callback' ] );
         add_action( 'wp_ajax_ncbPosts',         [ $this, 'ncbPosts_callback' ] );
         add_action( 'wp_ajax_nopriv_ncbPosts',  [ $this, 'ncbPosts_callback' ] );
     }
 
-    // -------------------------------------------------------------------------
-    // Premium status checker (AJAX)
-    // -------------------------------------------------------------------------
-
     function icbPremiumChecker() {
-        $nonce = sanitize_text_field( $_POST['_wpnonce'] ?? '' );
+        $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
         if ( ! wp_verify_nonce( $nonce, 'wp_ajax' ) ) {
             wp_send_json_error( 'Invalid Request' );
         }
 
         wp_send_json_success( [
-            'isPipe' => icbIsPremium(),
+            'isPipe' => info_cards_is_premium(),
         ] );
     }
-
-    // -------------------------------------------------------------------------
-    // Register REST setting (FIXED)
-    // -------------------------------------------------------------------------
 
     function registerSettings() {
         register_setting( 'icbUtils', 'icbUtils', [
@@ -54,15 +43,14 @@ class RestApi {
                 ],
             ],
             'default' => [
-                'nonce' => wp_create_nonce( 'wp_rest' ), // ✅ FIXED nonce
+                'nonce' => wp_create_nonce( 'wp_rest' ),
             ],
         ] );
     }
 
-    // -------------------------------------------------------------------------
-    // icbGetBlocks (AJAX)
-    // -------------------------------------------------------------------------
-
+    /**
+     * icbGetBlocks (AJAX)
+     */
     public function icbGetBlocks_callback() {
         $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
@@ -83,10 +71,37 @@ class RestApi {
         wp_send_json_success( $data );
     }
 
-    // -------------------------------------------------------------------------
-    // ncbPosts (AJAX)
-    // -------------------------------------------------------------------------
+    /**
+     * icbSaveUninstallOption (AJAX) — persist the "delete data on uninstall" toggle.
+     * Contract matches bpl-tools/Admin/Settings: reads $_POST['nonce'] and $_POST['enabled'].
+     */
+    public function icbSaveUninstallOption_callback() {
+        $nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
+        if ( ! wp_verify_nonce( $nonce, 'icb_save_uninstall_option' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'info-cards' ) ], 403 );
+        }
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'info-cards' ) ], 403 );
+        }
+
+        $raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
+        $enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
+
+        update_option( 'icbDeleteDataOnUninstall', $enabled );
+
+        wp_send_json_success( [
+            'enabled' => $enabled,
+            'message' => $enabled
+                ? __( 'Data deletion enabled.', 'info-cards' )
+                : __( 'Data will be preserved on uninstall.', 'info-cards' ),
+        ] );
+    }
+
+    /**
+     * ncbPosts (AJAX)
+     */
     public function ncbPosts_callback() {
         $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
@@ -105,12 +120,11 @@ class RestApi {
         wp_send_json_error( 'Posts class not found' );
     }
 
-    // -------------------------------------------------------------------------
-    // REST routes
-    // -------------------------------------------------------------------------
-
+    /**
+     * REST routes
+     */
     function registerRoutes() {
-        if ( ! icbIsPremium() ) {
+        if ( ! info_cards_is_premium() ) {
             return;
         }
 
@@ -131,10 +145,9 @@ class RestApi {
         ] );
     }
 
-    // -------------------------------------------------------------------------
-    // GET Posts
-    // -------------------------------------------------------------------------
-
+    /**
+     * GET Posts
+     */
     function getPosts( \WP_REST_Request $request ) {
         $args = [
             'post_type'      => 'post',
